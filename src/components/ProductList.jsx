@@ -1,9 +1,15 @@
 import { products } from '@/data/products';
 import { useCartStore } from '@/Stores/cartStore';
+import toast from 'react-hot-toast';
 
 export default function ProductList() {
   const isLoggedIn = true;
   const addItem = useCartStore((store) => store.addItem);
+
+  const handleAddItem = (product) => {
+    addItem(product);
+    toast.success(`${product.name} 을 장바구니에 담았습니다.`);
+  };
 
   return (
     <div className="card">
@@ -18,7 +24,7 @@ export default function ProductList() {
             <button
               className="btn btnPrimary"
               disabled={!isLoggedIn}
-              onClick={() => addItem(product)}
+              onClick={() => handleAddItem(product)}
             >
               장바구니 담기
             </button>
