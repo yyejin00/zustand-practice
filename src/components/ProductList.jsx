@@ -1,8 +1,9 @@
 import { products } from '@/data/products';
+import { useCartStore } from '@/Stores/cartStore';
 
 export default function ProductList() {
   const isLoggedIn = true;
-  const addItem = () => {}; // ✅ 아직 store 연결 안 됨
+  const addItem = useCartStore((store) => store.addItem);
 
   return (
     <div className="card">

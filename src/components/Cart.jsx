@@ -1,5 +1,8 @@
+import { useCartStore } from '@/Stores/cartStore';
+
 export default function Cart() {
-  const items = []; // ✅ 아직 store 연결 안 됨
+  
+  const items = useCartStore((store) => store.items);
 
   return (
     <div className="card">

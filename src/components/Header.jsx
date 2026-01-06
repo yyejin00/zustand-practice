@@ -1,8 +1,10 @@
+import { useCartStore } from '@/Stores/cartStore';
+
 export default function Header({ page, setPage }) {
   const isLoggedIn = true;
   const user = { name: '상현' };
 
-  const totalCount = 0; // ✅ 아직 store 연결 안 됨
+  const totalCount = useCartStore((store) => store.getTotalCount());
 
   return (
     <div className="header">
